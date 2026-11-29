@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  /* 表面來自公文紙與計票紙 */
+  --color-paper: #f4f1e8;
+  --color-paper-2: #eae5d6;
+  --color-paper-3: #ddd6c2;
+
+  /* 值班燈箱 */
+  --color-ink: #14140f;
+  --color-ink-2: #1f1e17;
+  --color-ink-3: #2b2921;
+  --color-ink-4: #3a372d;
+
+  /* 主色：中選會票匭朱紅 */
+  --color-vermilion: #c8102e;
+  --color-vermilion-2: #a00d25;
+
+  /* 次色：計票格靛藍 */
+  --color-navy: #1b3a6b;
+  --color-navy-2: #2b5391;
+
+  /* 暖中性（紙的陰影，帶綠灰） */
+  --color-clay: #8a8471;
+  --color-clay-2: #6b6656;
+
+  /* 螢光筆 */
+  --color-fluor: #d7e03b;
+  --color-jade: #4e9a6b;
+
+  /* 深色底上的警示朱紅（提高對比至 AA） */
+  --color-flame: #ff5a6e;
+
+  --font-display: "Noto Serif TC", "Songti TC", "SimSun", serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: #22211a;
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-vermilion);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* 紙張纖維顆粒 */
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  }
+
+  .grain-dark::after {
+    mix-blend-mode: screen;
+    opacity: 0.16;
+  }
+
+  .vertical-rl {
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: #3a372d;
+    border-radius: 999px;
+  }
+
+  .paper-rule {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(27, 58, 107, 0.09) 31px,
+      rgba(27, 58, 107, 0.09) 32px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
